@@ -1,29 +1,27 @@
 import { useMemo, useState } from "react";
 import {
   Search, ShoppingCart, Pill, Phone, MapPin, Truck, ShieldCheck,
-  FileUp, Stethoscope, Baby, HeartPulse, Leaf, Sparkles, X, Plus, Minus,
+  FileUp, Stethoscope, Sparkles, X, Plus, Minus,
   Mail,
 } from "lucide-react";
 
 const categories = [
   { name: "Medicines", icon: Pill },
   { name: "Vitamins", icon: Sparkles },
-  { name: "Heart & BP", icon: HeartPulse },
-  { name: "Baby care", icon: Baby },
-  { name: "Ayurveda", icon: Leaf },
   { name: "Devices", icon: Stethoscope },
+  { name: "Medical supplies", icon: ShieldCheck },
 ];
 
 // Set imageUrl to a public image URL or a path under public/, such as "/images/paracetamol.jpg".
 const products = [
-  { id: 1, name: "Paracetamol 500 mg", note: "Strip of 15 tablets", price: 30, cat: "Medicines", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224626/WhatsApp_Image_2026-12-02_at_20.28.10.jpg" },
-  { id: 2, name: "Vitamin D3 60K IU", note: "Pack of 4 capsules", price: 145, cat: "Vitamins", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224608/WhatsApp_Image_2026-12-02_at_20.28.09.jpg" },
-  { id: 3, name: "Digital BP Monitor", note: "Upper-arm, memory for 90 readings", price: 1450, cat: "Devices", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224680/WhatsApp_Image_2026-12-02_at_20.28.12.jpg" },
-  { id: 4, name: "Amlodipine 5 mg", note: "Strip of 10 tablets", price: 42, cat: "Heart & BP", rx: true, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224600/WhatsApp_Image_2026-12-02_at_20.28.13.jpg" },
-  { id: 5, name: "ORS Electrolyte Powder", note: "Orange, 21 g × 5", price: 95, cat: "Medicines", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224590/WhatsApp_Image_2026-12-02_at_20.28.15.jpg" },
-  { id: 6, name: "Baby Gentle Moisturiser", note: "Fragrance-free, 200 ml", price: 320, cat: "Baby care", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796225072/copy_of_whatsapp_image_2026-12-02_at_202816.jpg" },
-  { id: 7, name: "Ashwagandha Tablets", note: "60 tablets, 500 mg", price: 260, cat: "Ayurveda", rx: false, imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224562/WhatsApp_Image_2026-12-02_at_20.28.17.jpg" },
-  { id: 8, name: "Multivitamin Daily", note: "30 tablets", price: 399, cat: "Vitamins", rx: false, imageUrl: "https://m.media-amazon.com/images/I/51IrqqGqJCL._SX679_AIweblab1392912,T1_PIbundle-4,TopRight,0,0_AA679SH20_.jpg" },
+  { id: 1, name: "Dr. Morepen GlucoOne", note: "Blood glucose monitoring system (glucometer).", imageDescription: "Dr. Morepen GlucoOne blood glucose monitoring system (glucometer).", cat: "Devices", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224626/WhatsApp_Image_2026-12-02_at_20.28.10.jpg" },
+  { id: 2, name: "Secure+ Adult Underpads", note: "Absorbent protective disposable underpads.", imageDescription: "Secure+ absorbent protective disposable adult underpads.", cat: "Medical supplies", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224608/WhatsApp_Image_2026-12-02_at_20.28.09.jpg" },
+  { id: 3, name: "Tablet Paracetamol Pack", note: "A strip or sheet of oral medication tablets.", imageDescription: "A strip or sheet of oral paracetamol medication tablets.", cat: "Medicines", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224680/WhatsApp_Image_2026-12-02_at_20.28.12.jpg" },
+  { id: 4, name: "Compressor Nebulizer", note: "Respiratory therapy device with mask and tubing.", imageDescription: "Compressor nebulizer respiratory therapy device with mask and tubing.", cat: "Devices", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224600/WhatsApp_Image_2026-12-02_at_20.28.13.jpg" },
+  { id: 5, name: "Ketocip Shampoo", note: "Ketoconazole 2% anti-dandruff shampoo bottle and box.", imageDescription: "Ketocip ketoconazole 2% anti-dandruff shampoo bottle and box.", cat: "Medicines", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224590/WhatsApp_Image_2026-12-02_at_20.28.15.jpg" },
+  { id: 6, name: "Exam Nitrile Gloves", note: "Box of disposable nitrile examination gloves.", imageDescription: "Box of disposable nitrile examination gloves.", cat: "Medical supplies", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796225072/copy_of_whatsapp_image_2026-12-02_at_202816.jpg" },
+  { id: 7, name: "Adult Underpads", note: "Absorbent protective disposable underpads.", imageDescription: "Absorbent protective disposable adult underpads.", cat: "Medical supplies", imageUrl: "https://res.cloudinary.com/j6kfl2rc/image/upload/v1796224562/WhatsApp_Image_2026-12-02_at_20.28.17.jpg" },
+  { id: 8, name: "Calciquick D3", note: "Vitamin D3 supplement boxes or bottles.", imageDescription: "Calciquick D3 vitamin D3 supplement boxes or bottles.", cat: "Vitamins", imageUrl: "https://m.media-amazon.com/images/I/51IrqqGqJCL._SX679_AIweblab1392912,T1_PIbundle-4,TopRight,0,0_AA679SH20_.jpg" },
 ];
 
 function ProductImage({ product }) {
@@ -36,7 +34,7 @@ function ProductImage({ product }) {
   return (
     <img
       src={product.imageUrl}
-      alt={product.name}
+      alt={product.imageDescription}
       loading="lazy"
       decoding="async"
       className="block max-h-full max-w-full object-contain"
@@ -74,8 +72,10 @@ export default function App() {
 
   const items = products.filter((p) => cart[p.id]);
   const count = items.reduce((s, p) => s + cart[p.id], 0);
-  const subtotal = items.reduce((s, p) => s + cart[p.id] * p.price, 0);
-  const delivery = subtotal === 0 || subtotal >= 999 ? 0 : 40;
+  const subtotal = items.length > 0 && items.some((p) => p.price === undefined)
+    ? null
+    : items.reduce((s, p) => s + cart[p.id] * p.price, 0);
+  const delivery = subtotal === null ? null : subtotal === 0 || subtotal >= 999 ? 0 : 40;
 
   return (
     <div className="min-h-screen bg-stone-50 font-sans text-stone-800">
@@ -205,7 +205,7 @@ export default function App() {
               <h3 className="font-semibold">{p.name}</h3>
               <p className="text-sm text-stone-500">{p.note}</p>
               <div className="mt-auto flex items-center justify-between pt-4">
-                <span className="text-lg font-bold text-emerald-800">{rupee(p.price)}</span>
+                <span className="text-sm font-bold text-emerald-800">Call for price</span>
                 {cart[p.id] ? (
                   <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-1">
                     <button onClick={() => change(p.id, -1)} className="p-1.5" aria-label="Remove one"><Minus size={14} /></button>
@@ -326,7 +326,7 @@ export default function App() {
                 <div key={p.id} className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-medium">{p.name}</p>
-                    <p className="text-sm text-stone-500">{rupee(p.price)} each</p>
+                    <p className="text-sm text-stone-500">Price on request</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => change(p.id, -1)} className="rounded-full border p-1" aria-label="Remove one"><Minus size={14} /></button>
@@ -337,9 +337,9 @@ export default function App() {
               ))}
             </div>
             <div className="space-y-2 border-t p-4 text-sm">
-              <p className="flex justify-between"><span>Subtotal</span><span>{rupee(subtotal)}</span></p>
-              <p className="flex justify-between"><span>Delivery</span><span>{delivery ? rupee(delivery) : "Free"}</span></p>
-              <p className="flex justify-between text-base font-bold"><span>Total</span><span>{rupee(subtotal + delivery)}</span></p>
+              <p className="flex justify-between"><span>Subtotal</span><span>{subtotal === null ? "Confirm with store" : rupee(subtotal)}</span></p>
+              <p className="flex justify-between"><span>Delivery</span><span>{delivery === null ? "Confirm with store" : delivery ? rupee(delivery) : "Free"}</span></p>
+              <p className="flex justify-between text-base font-bold"><span>Total</span><span>{subtotal === null ? "Confirm with store" : rupee(subtotal + delivery)}</span></p>
               <button
                 disabled={!items.length}
                 onClick={() => setNotice({
